@@ -27,14 +27,15 @@ const guides=[
 [/bird dog/i,'bird','birdEnd','Reach opposite arm and leg; keep pelvis level and spine neutral.'],
 [/ankle dorsiflexion/i,'lunge','lunge','Heel stays down as knee moves gently toward wall over toes.'],
 [/hip flexor/i,'lunge','lunge','Tuck pelvis slightly, squeeze rear glute; avoid arching back.'],
-[/scapular pull/i,'hang','hang','Keep elbows straight; draw shoulders down, then release slowly.','bar'],
+[/scapular pull/i,'hang','hang','Left: relaxed hang. Right: draw shoulders down without bending elbows; release slowly.','bar'],
 [/pull-ups/i,'hang','pull','Pull elbows down, avoid swinging; use assistance if needed.','bar'],
 [/inverted row/i,'plank','row','Keep body straight, pull chest toward bar, lower under control.','bar'],
 [/dead hang/i,'hang','hang','Grip securely, use foot support if needed; avoid painful shoulder positions.','bar'],
 [/wall sit/i,'stand','sit','Back against wall; choose a comfortable knee angle.','wall'],
 [/lateral band/i,'squat','squat','Soft knees, hips back, take controlled side steps without knees collapsing.'],
 [/Nordic/i,'nordic','nordicEnd','Keep hips extended; lean back a little, return slowly. Only after knee clearance.'],
-[/sissy|unassisted controlled/i,'stand','sissy','Hold support; let knees travel forward only in a comfortable range. After knee clearance.']
+[/^unassisted controlled reps$/i,'stand','sissy','Keep hips extended and heels elevated; only progress to an unassisted rep after knee clearance and a stable supported version.'],
+[/sissy/i,'stand','sissy','Hold support; let knees travel forward only in a comfortable range. After knee clearance.']
 ];
 
 const photoRefs=[
@@ -46,6 +47,7 @@ const photoRefs=[
 [/^standing calf/i,[['Eccentric Exercise.png','Bessieeboo','3.0']]]
 ];
 const aiRefs=[
+[/shoulder mobility/i,'shoulder-mobility'],[/scapular pull/i,'scapular-pull'],[/Copenhagen/i,'copenhagen-short'],[/freestanding push-up/i,'freestanding-hspu'],[/supported partial sissy squat/i,'supported-sissy'],[/^unassisted controlled reps$/i,'unassisted-sissy'],
 [/wrist/i,'wrist'],[/wall handstand|wall hold/i,'wall-handstand'],[/wall-assisted/i,'wall-hspu'],[/elevated pike/i,'elevated-pike'],[/pike/i,'pike'],[/^push-ups/i,'pushup'],[/parallel bar dips/i,'dip'],[/hollow/i,'hollow'],[/stationary bike|easy bike|bike or elliptical/i,'bike'],[/box squat/i,'box-squat'],[/single-leg Romanian/i,'single-rdl'],[/Romanian/i,'rdl'],[/step-up/i,'step-up'],[/glute bridge/i,'bridge'],[/single-leg balance/i,'balance'],[/dead bugs/i,'dead-bug'],[/side plank/i,'side-plank'],[/ankle dorsiflexion/i,'ankle'],[/hip flexor/i,'hip-flexor'],[/^pull-ups|^assisted pull-ups/i,'pullup'],[/inverted row/i,'row'],[/dead hang/i,'hang'],[/wall sit/i,'wall-sit'],[/lateral band/i,'band-walk'],[/bent-knee calf/i,'bent-calf'],[/reverse Nordic/i,'reverse-nordic'],[/assisted pistol/i,'assisted-pistol']];
 function aiPhoto(name){let r=aiRefs.find(x=>x[0].test(name)),p=r&&window.ATHLETE_PHOTOS?.[r[1]];if(!p||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(p.src))return '';return '<figure><a href="#" onclick="this.nextElementSibling.showModal();return false"><img loading="lazy" src="'+p.src+'" alt="'+esc(name)+' AI-generated form reference" style="width:100%;height:auto;max-width:'+Math.min(650,p.width)+'px;display:block;margin:auto;object-fit:contain"></a><dialog onclick="this.close()" style="padding:8px;max-width:98vw;max-height:92vh;background:#101419;color:white;border:1px solid #43515b;border-radius:12px"><img src="'+p.src+'" alt="'+esc(name)+'" style="width:auto;height:auto;max-width:88vw;max-height:78vh;object-fit:contain"><p>Tap to close</p></dialog><figcaption>AI-generated reference · visual review only; not professionally validated.</figcaption></figure>'}
 function formGuide(name){let g=guides.find(x=>x[0].test(name)),p=photoRefs.find(x=>x[0].test(name));if(!g&&!p)return '';let pics=aiPhoto(name)||(p?p[1].map(([file,author,license])=>{let page='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(file.replace(/ /g,'_')),src='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(file.replace(/ /g,'_'))+'?width=1000',lic=license==='PD'?'Public domain':license==='2.0'?'CC BY 2.0':'CC BY-SA '+license;return '<figure><a href="'+page+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="'+src+'" alt="'+esc(name)+' reference photograph" onerror="this.hidden=true;this.parentElement.insertAdjacentText(\'beforeend\',\'Open source photo\')"></a><figcaption><a href="'+page+'" target="_blank" rel="noopener">'+esc(author)+'</a> · '+(license==='PD'?lic:'<a href="https://creativecommons.org/licenses/'+(license==='2.0'?'by':'by-sa')+'/'+license+'/" target="_blank" rel="noopener">'+lic+'</a>')+'</figcaption></figure>'}).join(''):'');return '<div class="formguide"><small>FORM REFERENCE</small>'+(pics?'<div class="formphotos">'+pics+'</div>':'<p class="muted">No verified photograph available for this variation yet.</p>')+(g?'<p>'+esc(g[3])+'</p>':'')+'</div>'}
